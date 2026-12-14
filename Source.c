@@ -8,9 +8,9 @@ void task2();
 
 int main() {
     setlocale(LC_CTYPE, "RUS");
-    printf("=== Задание 1 ===\n");
+    printf("=== Р—Р°РґР°РЅРёРµ 1 ===\n");
     task1();
-    printf("\n=== Задание 2 ===\n");
+    printf("\n=== Р—Р°РґР°РЅРёРµ 2 ===\n");
     task2();
     return 0;
 }
@@ -20,7 +20,7 @@ void task1() {
     double a, sum = 0.0;
     int n = 0;
     if ((in = fopen(fname, "rt")) == NULL) {
-        printf("Ошибка открытия файла %s\n", fname);
+        printf("РћС€РёР±РєР° РѕС‚РєСЂС‹С‚РёСЏ С„Р°Р№Р»Р° %s\n", fname);
         return;
     }
     while (fscanf(in, "%lf", &a) == 1) {
@@ -29,12 +29,12 @@ void task1() {
     }
     fclose(in);
     if (n > 0) {
-        printf("Прочитано чисел: %d\n", n);
-        printf("Сумма: %.2lf\n", sum);
-        printf("Среднее арифметическое: %.2lf\n", sum / n);
+        printf("РџСЂРѕС‡РёС‚Р°РЅРѕ С‡РёСЃРµР»: %d\n", n);
+        printf("РЎСѓРјРјР°: %.2lf\n", sum);
+        printf("РЎСЂРµРґРЅРµРµ Р°СЂРёС„РјРµС‚РёС‡РµСЃРєРѕРµ: %.2lf\n", sum / n);
     }
     else {
-        printf("Файл пуст или не содержит чисел.\n");
+        printf("Р¤Р°Р№Р» РїСѓСЃС‚ РёР»Рё РЅРµ СЃРѕРґРµСЂР¶РёС‚ С‡РёСЃРµР».\n");
     }
 }
 void task2() {
@@ -45,10 +45,10 @@ void task2() {
     FILE* out;
     double a;
     int count = 0;
-    printf("Введите имя файла (например, number.txt): ");
+    printf("Р’РІРµРґРёС‚Рµ РёРјСЏ С„Р°Р№Р»Р° (РЅР°РїСЂРёРјРµСЂ, number.txt): ");
     scanf("%99s", fname);
     if ((in = fopen(fname, "rt")) == NULL) {
-        printf("Ошибка открытия файла %s\n", fname);
+        printf("РћС€РёР±РєР° РѕС‚РєСЂС‹С‚РёСЏ С„Р°Р№Р»Р° %s\n", fname);
         return;
     }
     int i = 0, j = 0, k = 0;
@@ -69,7 +69,7 @@ void task2() {
     }
     out_fname[j] = '\0';
     if ((out = fopen(out_fname, "wt")) == NULL) {
-        printf("Ошибка создания файла %s\n", out_fname);
+        printf("РћС€РёР±РєР° СЃРѕР·РґР°РЅРёСЏ С„Р°Р№Р»Р° %s\n", out_fname);
         fclose(in);
         return;
     }
@@ -82,5 +82,5 @@ void task2() {
     }
     fclose(in);
     fclose(out);
-    printf("Готово! Результат записан в файл: %s\n", out_fname);
+    printf("Р“РѕС‚РѕРІРѕ! Р РµР·СѓР»СЊС‚Р°С‚ Р·Р°РїРёСЃР°РЅ РІ С„Р°Р№Р»: %s\n", out_fname);
 }
